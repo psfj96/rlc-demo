@@ -5,5 +5,5 @@ heading: Happening at Radiant Life
 items:
   - show: true
     title: testser
-    when: "[DATE & TIME]"
-    details: "[A SENTENCE ABOUT THE EVENT]"
+    when: tewat
+    details: tester
