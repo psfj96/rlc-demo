@@ -1,0 +1,69 @@
+heading: Get Involved
+intro: There's a place for you here. Start with one of these this week.
+featured:
+  - title: Family Night Bible Study
+    text: Wednesdays 7–8 PM · Sermon on the Mount series with Dr. Richard Martinez
+    image: /images/family-night-flyer.webp
+    image_alt: Mid Week Family Night Bible Study flyer
+    focus: center 0%
+  - title: Kingdom Cafe
+    text: Sundays after service · coffee, pastries and friends
+    image: /images/kingdom-cafe.webp
+    image_alt: "The Kingdom Cafe sign: Faith, Coffee, Friends"
+    focus: center 50%
+tiles:
+  - title: Kids Connection
+    text: Grades K–6 · Sundays 10:30 AM
+    image: /images/radiant-kids-logo.webp
+    image_alt: Radiant Kids logo
+    style: logo-light
+    focus: center 50%
+  - title: Worship
+    text: Rehearsal Thursdays 7 PM
+    image: /images/worship.webp
+    image_alt: The worship team on stage
+    style: photo
+    focus: center 50%
+  - title: HonorBound Motorcycle Ministry
+    text: "[WHEN THEY RIDE]"
+    image: /images/honorbound.webp
+    image_alt: HonorBound Motorcycle Ministry members
+    style: photo
+    focus: center 50%
+  - title: Life Groups
+    text: Throughout the week
+    image: /images/life-groups.webp
+    image_alt: A small group sitting in a circle on the grass
+    style: photo
+    focus: center 50%
+  - title: Prayer Ministry
+    text: Sundays 10 AM · Tuesdays 7 PM
+    image: /images/prayer-ministry.webp
+    image_alt: Hands folded in prayer over an open Bible
+    style: photo
+    focus: center 50%
+  - title: Women's Ministry
+    text: "[MEETING DAY & TIME]"
+    image: /images/womens-ministry.webp
+    image_alt: A woman reading her Bible
+    style: photo
+    focus: center 50%
+  - title: Young Adults
+    text: "[MEETING DAY & TIME]"
+    image: /images/young-adults.webp
+    image_alt: A hand raised in worship
+    style: photo
+    focus: center 50%
+  - title: Nursing Home Ministry
+    text: "[WHERE & WHEN WE VISIT]"
+    image: /images/nursing-home.webp
+    image_alt: A visitor talking with a smiling resident
+    style: photo
+    focus: center 30%
+  - title: NJ School of Ministry
+    text: Est. 2009 · [CLASS SCHEDULE]
+    image: /images/njsom-logo.webp
+    image_alt: New Jersey School of Ministry logo
+    style: logo-dark
+    focus: center 50%
+footnote: "Also: Middle School (Grades 6–8) · Nursery during Sunday service"

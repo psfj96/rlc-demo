@@ -1,0 +1,379 @@
+# Pages CMS setup for the Radiant Life Church website.
+# Each entry below becomes a page of simple forms at https://app.pagescms.org
+# Saving a form updates a file in _data/, and GitHub rebuilds the site in about a minute.
+
+media:
+  input: images
+  output: /images
+  categories: [image]
+
+content:
+  - name: announcements
+    label: Announcements
+    description: News and events shown right below the top slideshow, plus an optional gold banner across the very top of the site.
+    type: file
+    path: _data/announcements.yml
+    fields:
+      - name: banner
+        label: Top banner
+        description: A thin gold strip above the menu on every visit. Good for urgent news like weather closings. Leave it off the rest of the time.
+        type: object
+        fields:
+          - name: show
+            label: Show the banner
+            type: boolean
+            default: false
+          - name: text
+            label: Banner message
+            type: string
+          - name: link_label
+            label: Button text (optional)
+            type: string
+          - name: link
+            label: Button link (optional)
+            description: A web address that starts with https://
+            type: string
+      - name: heading
+        label: Section heading
+        type: string
+        default: Happening at Radiant Life
+      - name: items
+        label: Announcements & events
+        description: The section hides itself when nothing is switched on. Turn off "Show on website" to hide an item without deleting it.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: show
+            label: Show on website
+            type: boolean
+            default: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: when
+            label: Date & time
+            description: "For example: Sunday, Dec 21 · 6 PM"
+            type: string
+          - name: details
+            label: Details
+            type: text
+          - name: image
+            label: Photo (optional)
+            description: Wide photos look best. Photos under about 1 MB load fastest.
+            type: image
+          - name: image_alt
+            label: Photo description
+            description: A few words describing the photo, read aloud for visitors who can't see it.
+            type: string
+          - name: link_label
+            label: Button text (optional)
+            description: "For example: Register or Learn More"
+            type: string
+          - name: link
+            label: Button link (optional)
+            description: A web address that starts with https://
+            type: string
+
+  - name: schedule
+    label: Service Times
+    description: The "Join Us This Week" section.
+    type: file
+    path: _data/schedule.yml
+    fields:
+      - name: heading
+        label: Section heading
+        type: string
+      - name: times
+        label: Services & gatherings
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}: {when}"
+        fields:
+          - name: name
+            label: Name
+            description: "For example: Worship Experience"
+            type: string
+            required: true
+          - name: when
+            label: Day & time
+            description: "For example: Sundays 11 AM"
+            type: string
+            required: true
+          - name: note
+            label: Short description
+            type: string
+      - name: photo
+        label: Photo
+        type: image
+      - name: photo_alt
+        label: Photo description
+        type: string
+
+  - name: hero
+    label: Top Slideshow
+    description: The large photos and words at the very top of the homepage.
+    type: file
+    path: _data/hero.yml
+    fields:
+      - name: eyebrow
+        label: Small line above the church name
+        type: string
+      - name: title
+        label: Big title
+        type: string
+      - name: tagline
+        label: Tagline
+        type: text
+      - name: bottom_line
+        label: Small line under the buttons
+        type: string
+      - name: seconds_per_photo
+        label: Seconds per photo
+        type: number
+        default: 7
+      - name: slides
+        label: Slideshow photos
+        description: Photos play in this order. Drag to reorder. Wide photos at least 1600 pixels across look best.
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "Photo {index}"
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - &focus
+            name: focus
+            label: Keep in view when cropped
+            description: Which part of the photo matters most when the screen trims it.
+            type: select
+            default: center 50%
+            options:
+              values:
+                - { value: center 0%, label: Top }
+                - { value: center 30%, label: Upper }
+                - { value: center 40%, label: Upper middle }
+                - { value: center 50%, label: Middle }
+                - { value: center 70%, label: Lower }
+                - { value: center 100%, label: Bottom }
+          - name: alt
+            label: Photo description (optional)
+            type: string
+
+  - name: watch
+    label: Watch Online
+    description: The "Watch Our Latest Service" section. The YouTube and Facebook links come from Church Info & Links.
+    type: file
+    path: _data/watch.yml
+    fields:
+      - name: badge
+        label: Red "live" badge
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: subheading
+        label: Gold line under the heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: background
+        label: Background photo (optional)
+        description: Leave empty for a plain dark background.
+        type: image
+
+  - name: ministries
+    label: Ministries
+    description: The "Get Involved" section.
+    type: file
+    path: _data/ministries.yml
+    fields:
+      - name: heading
+        label: Section heading
+        type: string
+      - name: intro
+        label: Intro sentence
+        type: text
+      - name: featured
+        label: Large featured cards
+        description: Shown first, side by side. Two works best.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - &ministry_title
+            name: title
+            label: Name
+            type: string
+            required: true
+          - name: text
+            label: Description
+            type: text
+          - &ministry_image
+            name: image
+            label: Photo
+            type: image
+          - &ministry_alt
+            name: image_alt
+            label: Photo description
+            type: string
+          - *focus
+      - name: tiles
+        label: Ministry tiles
+        description: The smaller photo tiles. Three in a row on computers.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - *ministry_title
+          - name: text
+            label: Day & time or short line
+            type: string
+          - *ministry_image
+          - *ministry_alt
+          - name: style
+            label: Tile style
+            description: Use a logo style when the picture is a logo instead of a photo.
+            type: select
+            default: photo
+            options:
+              values:
+                - { value: photo, label: Photo filling the tile }
+                - { value: logo-light, label: Logo on a white tile }
+                - { value: logo-dark, label: Logo on a navy tile }
+          - *focus
+      - name: footnote
+        label: Line under the tiles
+        type: string
+
+  - name: prayer
+    label: Prayer Wall Section
+    description: The "You Don't Have to Carry It Alone" band on the homepage. Both buttons open the prayer wall page.
+    type: file
+    path: _data/prayer.yml
+    fields:
+      - name: eyebrow
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: background
+        label: Background photo
+        type: image
+      - name: button_1
+        label: Gold button text
+        type: string
+      - name: button_2
+        label: Outlined button text
+        type: string
+
+  - name: pastors
+    label: Pastors
+    type: file
+    path: _data/pastors.yml
+    fields:
+      - name: eyebrow
+        label: Small line above the names
+        type: string
+      - name: heading
+        label: Pastors' names
+        type: string
+      - name: welcome
+        label: Welcome message
+        type: text
+      - name: photo
+        label: Photo
+        description: A square photo works best.
+        type: image
+      - name: photo_alt
+        label: Photo description
+        type: string
+
+  - name: give
+    label: Giving
+    description: The gold "Give With Joy" band.
+    type: file
+    path: _data/give.yml
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: How to give
+        type: text
+      - name: button_label
+        label: Button text
+        type: string
+      - name: button_link
+        label: Button link
+        description: The church's online giving page, starting with https://
+        type: string
+
+  - name: church
+    label: Church Info & Links
+    description: Name, logos, address, phone, email and social media links used across the site, including the prayer wall page.
+    type: file
+    path: _data/church.yml
+    fields:
+      - name: name
+        label: Church name
+        type: string
+        required: true
+      - name: logo_white
+        label: Logo for dark backgrounds
+        description: Shown in the menu bar and on the prayer wall page. A white or light logo with a see-through background.
+        type: image
+      - name: logo
+        label: Logo for light backgrounds
+        description: Shown in the Come Visit Us section. A full-color logo with a see-through background.
+        type: image
+      - name: city_line
+        label: City and state
+        type: string
+      - name: address
+        label: Street address
+        type: string
+      - name: directions_link
+        label: Directions link
+        description: A Google Maps link to the church.
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: youtube
+        label: YouTube link
+        type: string
+      - name: facebook
+        label: Facebook link
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: footer_note
+        label: Footer line
+        description: The copyright line at the very bottom of the page.
+        type: string
+      - name: photo_credits
+        label: Photo credits
+        type: string

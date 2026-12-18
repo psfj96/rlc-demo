@@ -1,0 +1,16 @@
+heading: Join Us This Week
+photo: /images/church-sign.webp
+photo_alt: "The Radiant Life Church sign at 430 Birchwood Road: Sunday Service 10:30 AM"
+times:
+  - name: Sunday Worship
+    when: 10:30 AM
+    note: Kids Connection (K–6) at the same time
+  - name: Corporate Prayer
+    when: Sun 10 AM · Tue 7 PM
+    note: Everyone is welcome
+  - name: Family Night
+    when: Wednesdays 7–8 PM
+    note: Worship, message and children’s church
+  - name: Youth (Grades 7–12)
+    when: 1st & 3rd Fri 7–9 PM
+    note: Plus Sundays at 10:30 AM

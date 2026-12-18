@@ -1,0 +1,93 @@
+/* Radiant Life Church website styles. Words and photos are edited in Pages CMS, not here. */
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#14284B}a:hover{color:#22406F}
+.nav a{text-decoration:none}
+.nav a:hover{color:#F2B632}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:999px;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.tile:hover img{transform:scale(1.04)}
+.tile img{transition:transform .4s ease}
+@media (max-width:760px){.navlinks{display:none!important}.menubtn{display:inline-flex!important}}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}}
+.livedot{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF4D4D}
+@keyframes rlcPulse{from{transform:scale(.6);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #FF4D4D;animation:rlcPulse 1.8s ease-out infinite}}
+html{scroll-behavior:smooth}
+.menu{display:none;position:relative}
+.menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:2px solid #FFFFFF;cursor:pointer}
+.menu>summary::-webkit-details-marker{display:none}
+.menu[open]>summary{background:#1C2740}
+.menupanel{position:absolute;right:0;top:58px;z-index:30;min-width:230px;display:flex;flex-direction:column;padding:8px;background:#0A0E16;border:1px solid #33405E;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-family:Oswald,'Arial Narrow',sans-serif;font-size:19px;letter-spacing:.08em;text-transform:uppercase}
+.menupanel a{color:#FFFFFF;padding:13px 16px;border-radius:10px}
+.menupanel a:hover,.menupanel a:focus{background:#1C2740;color:#F2B632}
+@media (max-width:760px){.menu{display:block}.navlogo{height:64px!important}}
+/* dark page backdrop so the header slide-in never shows a white strip */
+body{background:#0A0E16}
+/* ---- Sticky header that tightens up on scroll ---- */
+header.nav{position:sticky;top:0;z-index:50;transition:background-color .35s ease,box-shadow .35s ease}
+header.nav.scrolled{background:rgba(10,14,22,.88)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.navlogo{transition:height .35s ease}
+header.nav.scrolled .navlogo{height:62px!important}
+@media (max-width:760px){header.nav.scrolled .navlogo{height:50px!important}}
+section[id]{scroll-margin-top:84px}
+
+/* ---- Gold accent line under section headings ---- */
+.accent::after{content:"";display:block;width:64px;height:4px;margin:16px auto 4px;border-radius:2px;background:#F2B632}
+
+/* ---- Scroll cue at the bottom of the hero ---- */
+.scrollcue{position:absolute;left:50%;bottom:22px;z-index:2;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.scrollcue:hover{border-color:#F2B632}
+
+/* ---- Hover polish (mouse only, so phones don't get stuck states) ---- */
+@media (hover:hover){
+ .tile{transition:transform .35s cubic-bezier(.2,.65,.2,1),box-shadow .35s ease}
+ .tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,14,22,.22)!important}
+ .pill{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+ .pill:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18);filter:brightness(1.06)}
+ #about h2 + div > div > div{transition:border-color .3s ease,transform .3s ease}
+ #about h2 + div > div > div:hover{border-color:#F2B632!important;transform:translateY(-3px)}
+}
+
+/* ---- Motion (only when the visitor hasn't asked for reduced motion) ---- */
+@keyframes rlcUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rlcTitle{from{opacity:0;transform:scale(1.05);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rlcZoomOut{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes rlcDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes rlcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.anim header.nav{animation:rlcDrop .7s cubic-bezier(.2,.65,.2,1) both}
+.anim #top>img,.anim #top>.heroslides{animation:rlcZoomOut 16s cubic-bezier(.2,.6,.2,1) both}
+.anim #top>div:last-child>*{animation:rlcUp 1s cubic-bezier(.2,.65,.2,1) both}
+.anim #top>div:last-child>h1{animation-name:rlcTitle;animation-duration:1.4s}
+.anim #top>div:last-child>:nth-child(1){animation-delay:.2s}
+.anim #top>div:last-child>:nth-child(2){animation-delay:.35s}
+.anim #top>div:last-child>:nth-child(3){animation-delay:.75s}
+.anim #top>div:last-child>:nth-child(4){animation-delay:.95s}
+.anim #top>div:last-child>:nth-child(5){animation-delay:1.15s}
+.anim .scrollcue{animation:rlcUp 1s cubic-bezier(.2,.65,.2,1) 1.5s both}
+.anim .scrollcue svg{animation:rlcBob 2.2s ease-in-out 2.5s infinite}
+
+.anim #prayer>img,.anim #watch>img{transform:scale(1.14)}
+.anim #prayer>img.kb-go,.anim #watch>img.kb-go{animation:rlcZoomOut 14s cubic-bezier(.2,.6,.2,1) forwards}
+
+.anim .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1);transition-delay:var(--d,0ms)}
+.anim .rv.rv-zoom{transform:scale(.92)}
+.anim .rv.rv-left{transform:translateX(-48px)}
+.anim .rv.rv-right{transform:translateX(36px)}
+.anim #pastors,.anim #vision{overflow:hidden}
+.anim .rv.in,.anim .rv.rv-zoom.in,.anim .rv.rv-left.in,.anim .rv.rv-right.in{opacity:1;transform:none}
+
+.anim .accent::after{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.65,.2,1) .4s}
+.anim .accent.lit::after{transform:scaleX(1)}
+
+/* ---- Top slideshow: any number of photos, crossfading ---- */
+.heroslide{opacity:0;transition:opacity 1.6s ease-in-out}
+.heroslide.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.heroslide{transition:none}}
+
+/* ---- Top banner (turned on in Pages CMS > Announcements) ---- */
+.topbanner{background:#F2B632;color:#0A0E16;text-align:center;padding:10px 20px;font-weight:700;font-size:17px;line-height:1.4}
+.topbanner a{color:#0A0E16;margin-left:8px;white-space:nowrap}
+
+/* ---- Announcements ---- */
+.newscard p{overflow-wrap:anywhere}

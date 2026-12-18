@@ -1,0 +1,15 @@
+banner:
+  show: false
+  text: ""
+  link_label: ""
+  link: ""
+heading: Happening at Radiant Life
+items:
+  - show: false
+    title: "[EVENT NAME]"
+    when: "[DATE & TIME]"
+    details: "[A SENTENCE ABOUT THE EVENT]"
+    image: ""
+    image_alt: ""
+    link_label: ""
+    link: ""

@@ -1,0 +1,9 @@
+eyebrow: Northvale, New Jersey
+title: Radiant Life Church
+tagline: Reach the city. Change the nation. Touch the world with the message of Jesus Christ.
+bottom_line: Sundays 10:30 AM · 430 Birchwood Road
+seconds_per_photo: 7
+slides:
+  - image: /images/hero-worship.webp
+    focus: center 40%
+    alt: ""
