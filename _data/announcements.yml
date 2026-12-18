@@ -1,8 +1,9 @@
 banner:
   show: true
+  text: Tester 1
 heading: Happening at Radiant Life
 items:
-  - show: false
-    title: "[EVENT NAME]"
+  - show: true
+    title: testser
     when: "[DATE & TIME]"
     details: "[A SENTENCE ABOUT THE EVENT]"
