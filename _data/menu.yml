@@ -1,0 +1,68 @@
+# The top menu. Edited in Pages CMS > Top Menu.
+# Links that start with https:// open the current radiantlifenj.com (Weebly) pages in a new tab.
+items:
+  - label: I'm New
+    link: https://www.radiantlifenj.com/im-new.html
+    children: []
+  - label: About
+    link: https://www.radiantlifenj.com/about.html
+    children:
+      - label: Our Pastor
+        link: https://www.radiantlifenj.com/our-pastor.html
+      - label: Service Times
+        link: https://www.radiantlifenj.com/service-times.html
+      - label: Mission
+        link: https://www.radiantlifenj.com/mission.html
+      - label: Core Values
+        link: https://www.radiantlifenj.com/core-values.html
+      - label: Beliefs
+        link: https://www.radiantlifenj.com/beliefs.html
+      - label: History
+        link: https://www.radiantlifenj.com/history.html
+      - label: The Assemblies of God
+        link: https://www.radiantlifenj.com/the-assemblies-of-god.html
+  - label: Devotionals
+    link: https://www.radiantlifenj.com/devotionals.html
+    children: []
+  - label: Ministries
+    link: https://www.radiantlifenj.com/ministries.html
+    children:
+      - label: Student Ministries
+        link: https://www.radiantlifenj.com/student-ministries.html
+      - label: Kid Check Sign-Up
+        link: https://www.radiantlifenj.com/sign-up---kid-check.html
+      - label: Youth & Young Adults
+        link: https://www.radiantlifenj.com/youth--young-adults.html
+      - label: Life Groups
+        link: https://www.radiantlifenj.com/life-groups.html
+      - label: HonorBound Motorcycle Ministry
+        link: https://www.radiantlifenj.com/honorbound-motorcycle-ministry.html
+      - label: Prayer Ministry
+        link: https://www.radiantlifenj.com/prayer-ministry.html
+      - label: Men's Ministry
+        link: https://www.radiantlifenj.com/mens-ministry.html
+      - label: Women's Ministry
+        link: https://www.radiantlifenj.com/womens-ministry.html
+      - label: NJ School of Ministry
+        link: http://www.njschoolofministry.com
+      - label: Nursery
+        link: https://www.radiantlifenj.com/nursery.html
+      - label: Nursing Home Ministry
+        link: https://www.radiantlifenj.com/nursing-home-ministry.html
+  - label: Sermons
+    link: https://www.radiantlifenj.com/sermons.html
+    children:
+      - label: Audio Sermons
+        link: https://www.radiantlifenj.com/audio-sermons.html
+      - label: Video Sermons
+        link: https://www.radiantlifenj.com/video-sermons.html
+      - label: WMBC-TV
+        link: https://www.radiantlifenj.com/wmbc-tv.html
+      - label: Download the Phone App
+        link: https://www.radiantlifenj.com/download-the-phone-app.html
+  - label: Prayer
+    link: /prayer-wall/
+    children: []
+  - label: Contact
+    link: https://www.radiantlifenj.com/contact.html
+    children: []

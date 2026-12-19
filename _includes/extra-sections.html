@@ -1,0 +1,110 @@
+{%- comment -%}
+  Extra Sections, added by church staff in Pages CMS > Extra Sections.
+  The page sets xs_at before including this file; only sections placed in that spot are drawn here.
+{%- endcomment -%}
+{%- assign xs_list = xs_items | default: site.data.sections.items -%}
+{%- for s in xs_list -%}
+{%- unless s.show == false -%}
+{%- if s.position == xs_at -%}
+{%- assign bg = s.background | default: "white" -%}
+{%- if s.type == "banner" and s.image and s.image != "" -%}{%- assign bg = "dark" -%}{%- endif %}
+
+<!-- Extra section: {{ s.kind | default: s.type }} -->
+<section class="xsec bg-{{ bg }} xs-{{ s.type }}">
+{%- if s.type == "banner" and s.image and s.image != "" %}
+<img class="xbanner-img" src="{{ s.image | relative_url }}" alt="" loading="lazy">
+<div class="xbanner-shade"></div>
+{%- endif %}
+<div class="xwrap">
+{%- case s.type -%}
+
+{%- when "text_photo" %}
+<div class="xtp{% if s.photo_side == 'left' %} xtp-left{% endif %}">
+<div class="xtp-text">
+{%- if s.eyebrow and s.eyebrow != "" %}<p class="xeyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
+{%- if s.heading and s.heading != "" %}<h2 class="xh2">{{ s.heading | escape }}</h2>{% endif %}
+{%- if s.text and s.text != "" %}<p class="xtext">{{ s.text | escape | newline_to_br }}</p>{% endif %}
+{%- if s.button_label and s.button_label != "" and s.button_link and s.button_link != "" %}
+<a class="pill xbtn" href="{{ s.button_link | escape }}"{% if s.button_link contains '://' %}{% unless s.button_link contains site.url %} target="_blank" rel="noopener"{% endunless %}{% endif %}>{{ s.button_label | escape }}</a>
+{%- endif %}
+</div>
+{%- if s.image and s.image != "" %}
+<img class="xtp-img" src="{{ s.image | relative_url }}" alt="{{ s.image_alt | escape }}" loading="lazy" style="object-position:{{ s.focus | default: 'center 50%' }}">
+{%- endif %}
+</div>
+
+{%- when "cards" %}
+{%- if s.eyebrow and s.eyebrow != "" %}<p class="xeyebrow xcenter">{{ s.eyebrow | escape }}</p>{% endif %}
+{%- if s.heading and s.heading != "" %}<h2 class="xh2 xcenter">{{ s.heading | escape }}</h2>{% endif %}
+{%- if s.text and s.text != "" %}<p class="xtext xcenter xintro">{{ s.text | escape | newline_to_br }}</p>{% endif %}
+<div class="xcards">
+{%- for card in s.cards %}
+{%- if card.link and card.link != "" %}
+<a class="xcard tile" href="{{ card.link | escape }}"{% if card.link contains '://' %}{% unless card.link contains site.url %} target="_blank" rel="noopener"{% endunless %}{% endif %}>
+{%- else %}
+<div class="xcard">
+{%- endif %}
+{%- if card.image and card.image != "" %}<div class="xcard-img"><img src="{{ card.image | relative_url }}" alt="{{ card.image_alt | escape }}" loading="lazy"></div>{% endif %}
+<div class="xcard-body">
+{%- if card.label and card.label != "" %}<p class="xcard-label">{{ card.label | escape }}</p>{% endif %}
+<p class="xcard-title">{{ card.title | escape }}</p>
+{%- if card.text and card.text != "" %}<p class="xcard-text">{{ card.text | escape | newline_to_br }}</p>{% endif %}
+</div>
+{%- if card.link and card.link != "" %}
+</a>
+{%- else %}
+</div>
+{%- endif %}
+{%- endfor %}
+</div>
+
+{%- when "video" %}
+{%- assign yt = s.youtube_url | default: "" | strip -%}
+{%- assign yid = "" -%}
+{%- if yt contains "youtu.be/" -%}{%- assign yid = yt | split: "youtu.be/" | last | split: "?" | first | split: "/" | first -%}
+{%- elsif yt contains "v=" -%}{%- assign yid = yt | split: "v=" | last | split: "&" | first -%}
+{%- elsif yt contains "/live/" -%}{%- assign yid = yt | split: "/live/" | last | split: "?" | first | split: "/" | first -%}
+{%- elsif yt contains "/shorts/" -%}{%- assign yid = yt | split: "/shorts/" | last | split: "?" | first | split: "/" | first -%}
+{%- elsif yt contains "/embed/" -%}{%- assign yid = yt | split: "/embed/" | last | split: "?" | first | split: "/" | first -%}
+{%- endif %}
+{%- if s.eyebrow and s.eyebrow != "" %}<p class="xeyebrow xcenter">{{ s.eyebrow | escape }}</p>{% endif %}
+{%- if s.heading and s.heading != "" %}<h2 class="xh2 xcenter">{{ s.heading | escape }}</h2>{% endif %}
+{%- if s.text and s.text != "" %}<p class="xtext xcenter xintro">{{ s.text | escape | newline_to_br }}</p>{% endif %}
+{%- if yid.size == 11 %}
+<div class="xvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ yid | escape }}?rel=0" title="{{ s.heading | default: 'Video' | escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+{%- elsif yt != "" %}
+<p class="xcenter"><a class="pill xbtn" href="{{ yt | escape }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+{%- endif %}
+
+{%- when "banner" %}
+<div class="xcenter xbanner">
+{%- if s.eyebrow and s.eyebrow != "" %}<p class="xeyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
+{%- if s.heading and s.heading != "" %}<h2 class="xh2 xbig">{{ s.heading | escape }}</h2>{% endif %}
+{%- if s.text and s.text != "" %}<p class="xtext xintro">{{ s.text | escape | newline_to_br }}</p>{% endif %}
+{%- if s.button_label and s.button_label != "" and s.button_link and s.button_link != "" %}
+<a class="pill xbtn" href="{{ s.button_link | escape }}"{% if s.button_link contains '://' %}{% unless s.button_link contains site.url %} target="_blank" rel="noopener"{% endunless %}{% endif %}>{{ s.button_label | escape }}</a>
+{%- endif %}
+</div>
+
+{%- when "gallery" %}
+{%- if s.eyebrow and s.eyebrow != "" %}<p class="xeyebrow xcenter">{{ s.eyebrow | escape }}</p>{% endif %}
+{%- if s.heading and s.heading != "" %}<h2 class="xh2 xcenter">{{ s.heading | escape }}</h2>{% endif %}
+{%- if s.text and s.text != "" %}<p class="xtext xcenter xintro">{{ s.text | escape | newline_to_br }}</p>{% endif %}
+<div class="xgallery">
+{%- for ph in s.photos %}{% if ph.image and ph.image != "" %}
+<a class="xgal" href="{{ ph.image | relative_url }}" target="_blank" rel="noopener"><img src="{{ ph.image | relative_url }}" alt="{{ ph.caption | default: ph.image_alt | escape }}" loading="lazy">{% if ph.caption and ph.caption != "" %}<span>{{ ph.caption | escape }}</span>{% endif %}</a>
+{%- endif %}{% endfor %}
+</div>
+
+{%- when "quote" %}
+<blockquote class="xquote">
+<p>&ldquo;{{ s.quote | strip | escape | newline_to_br }}&rdquo;</p>
+{%- if s.reference and s.reference != "" %}<cite>{{ s.reference | escape }}</cite>{% endif %}
+</blockquote>
+
+{%- endcase %}
+</div>
+</section>
+{%- endif -%}
+{%- endunless -%}
+{%- endfor -%}

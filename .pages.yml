@@ -78,6 +78,304 @@ content:
             description: A web address that starts with https://
             type: string
 
+  - name: sections
+    label: Extra Sections
+    description: Add your own sections to the homepage. Tap Add, pick a style, fill it in, and choose where it goes.
+    type: file
+    path: _data/sections.yml
+    fields:
+      - name: items
+        label: Sections
+        description: Sections placed in the same spot appear in this order. Drag to reorder. Turn off "Show on website" to hide one without deleting it.
+        type: block
+        blockKey: type
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{kind}: {heading}{reference}"
+        blocks:
+          - name: text_photo
+            label: Text + photo
+            description: A heading and a few sentences beside a photo, with an optional button.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: Text + photo
+              - &xs_show
+                name: show
+                label: Show on website
+                type: boolean
+                default: true
+              - &xs_position
+                name: position
+                label: Where it goes
+                type: select
+                default: after_ministries
+                options:
+                  values:
+                      - { value: top, label: "Near the top (after Announcements)" }
+                      - { value: after_watch, label: "After Watch Online" }
+                      - { value: after_schedule, label: "After Service Times" }
+                      - { value: after_ministries, label: "After Ministries" }
+                      - { value: after_prayer, label: "After the Prayer Wall section" }
+                      - { value: after_pastors, label: "After Pastors" }
+                      - { value: after_give, label: "After Giving (before Contact)" }
+              - &xs_background
+                name: background
+                label: Background color
+                type: select
+                default: white
+                options:
+                  values:
+                      - { value: white, label: "White" }
+                      - { value: tint, label: "Light gray" }
+                      - { value: dark, label: "Dark" }
+                      - { value: gold, label: "Gold" }
+              - &xs_eyebrow
+                name: eyebrow
+                label: Small line above the heading (optional)
+                type: string
+              - &xs_heading
+                name: heading
+                label: Heading
+                type: string
+              - &xs_text
+                name: text
+                label: Text
+                type: text
+              - name: image
+                label: Photo
+                type: image
+              - name: image_alt
+                label: Photo description
+                type: string
+              - name: photo_side
+                label: Photo side
+                type: select
+                default: right
+                options:
+                  values:
+                    - { value: right, label: Photo on the right }
+                    - { value: left, label: Photo on the left }
+              - name: focus
+                label: Keep in view when cropped
+                description: Which part of the photo matters most when the screen trims it.
+                type: select
+                default: center 50%
+                options:
+                  values:
+                    - { value: center 0%, label: Top }
+                    - { value: center 30%, label: Upper }
+                    - { value: center 40%, label: Upper middle }
+                    - { value: center 50%, label: Middle }
+                    - { value: center 70%, label: Lower }
+                    - { value: center 100%, label: Bottom }
+              - &xs_button_label
+                name: button_label
+                label: Button text (optional)
+                type: string
+              - &xs_button_link
+                name: button_link
+                label: Button link (optional)
+                description: A web address starting with https://
+                type: string
+          - name: cards
+            label: Cards row
+            description: A heading and a row of cards, like staff, events or ministries.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: Cards row
+              - *xs_show
+              - *xs_position
+              - *xs_background
+              - *xs_eyebrow
+              - *xs_heading
+              - name: text
+                label: Intro sentence (optional)
+                type: text
+              - name: cards
+                label: Cards
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: label
+                    label: Small line above the title (optional)
+                    description: "For example: a date or a role"
+                    type: string
+                  - name: text
+                    label: Text
+                    type: text
+                  - name: image
+                    label: Photo
+                    type: image
+                  - name: image_alt
+                    label: Photo description
+                    type: string
+                  - name: link
+                    label: Link (optional)
+                    description: Makes the whole card tappable. A web address starting with https://
+                    type: string
+          - name: video
+            label: YouTube video
+            description: A YouTube video that plays right on the page.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: YouTube video
+              - *xs_show
+              - *xs_position
+              - *xs_background
+              - *xs_eyebrow
+              - *xs_heading
+              - name: text
+                label: Text (optional)
+                type: text
+              - name: youtube_url
+                label: YouTube link
+                description: On YouTube, tap Share under the video and copy the link.
+                type: string
+          - name: banner
+            label: Banner with button
+            description: A full-width band with a heading and one button.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: Banner with button
+              - *xs_show
+              - *xs_position
+              - name: background
+                label: Background color
+                description: Used when there's no photo.
+                type: select
+                default: gold
+                options:
+                  values:
+                      - { value: white, label: "White" }
+                      - { value: tint, label: "Light gray" }
+                      - { value: dark, label: "Dark" }
+                      - { value: gold, label: "Gold" }
+              - *xs_eyebrow
+              - *xs_heading
+              - *xs_text
+              - name: image
+                label: Background photo (optional)
+                description: With a photo, the words turn white over a darkened photo.
+                type: image
+              - *xs_button_label
+              - *xs_button_link
+          - name: gallery
+            label: Photo gallery
+            description: A grid of photos. Tapping a photo opens it full size.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: Photo gallery
+              - *xs_show
+              - *xs_position
+              - *xs_background
+              - *xs_eyebrow
+              - *xs_heading
+              - name: text
+                label: Intro sentence (optional)
+                type: text
+              - name: photos
+                label: Photos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "Photo {index}"
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                    required: true
+                  - name: caption
+                    label: Caption (optional)
+                    type: string
+          - name: quote
+            label: Scripture or quote
+            description: A large verse or quote with its reference.
+            fields:
+              - name: kind
+                type: string
+                hidden: true
+                default: Scripture or quote
+              - *xs_show
+              - *xs_position
+              - name: background
+                label: Background color
+                type: select
+                default: dark
+                options:
+                  values:
+                      - { value: white, label: "White" }
+                      - { value: tint, label: "Light gray" }
+                      - { value: dark, label: "Dark" }
+                      - { value: gold, label: "Gold" }
+              - name: quote
+                label: Verse or quote
+                description: No need to type quotation marks. They're added for you.
+                type: text
+                required: true
+              - name: reference
+                label: Reference
+                description: "For example: John 3:16 (KJV)"
+                type: string
+
+  - name: menu
+    label: Top Menu
+    description: The links across the top of the site. Give an item dropdown links to turn it into a dropdown menu.
+    type: file
+    path: _data/menu.yml
+    fields:
+      - name: items
+        label: Menu items
+        description: Drag to reorder. About 7 items fit on one line on a computer. On phones they appear in the menu button.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: link
+            label: Link
+            description: "A full web address (https://...), or a page on this site such as /prayer-wall/. Addresses on other sites open in a new tab."
+            type: string
+          - name: children
+            label: Dropdown links (optional)
+            description: Add links here to turn this item into a dropdown menu. The item's own link becomes the first entry, "overview".
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+
   - name: schedule
     label: Service Times
     description: The "Join Us This Week" section.

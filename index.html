@@ -52,24 +52,45 @@
 <header class="nav" style="background:#0A0E16;color:#FFFFFF">
 <div style="max-width:1280px;margin:0 auto;padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
 <a href="#top" aria-label="{{ c.name | escape }} home"><img src="{{ c.logo_white | relative_url }}" alt="{{ c.name | escape }}" class="navlogo" style="height:88px;width:auto;display:block"></a>
-<nav class="navlinks" aria-label="Main" style="display:flex;align-items:center;gap:30px;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:16px;letter-spacing:.1em;text-transform:uppercase">
-<a href="#about" style="color:#FFFFFF">I'm New</a>
-<a href="#pastors" style="color:#FFFFFF">About</a>
-<a href="#ministries" style="color:#FFFFFF">Ministries</a>
-<a href="#watch" style="color:#FFFFFF">Watch</a>
-<a href="#prayer" style="color:#FFFFFF">Prayer</a>
-<a href="#visit" style="color:#FFFFFF">Contact</a>
+<nav class="navlinks" aria-label="Main" style="display:flex;align-items:center;gap:22px;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;font-size:15px;letter-spacing:.09em;text-transform:uppercase">
+{%- for it in site.data.menu.items %}
+{%- if it.children and it.children.size > 0 %}
+<div class="dd">
+<button type="button" class="ddbtn" aria-expanded="false">{{ it.label | escape }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="ddpanel{% if it.children.size > 8 %} ddcols{% endif %}">
+{%- if it.link and it.link != "" %}{% assign ml = it.link %}
+<a class="ddtop"{% include menu-link.html %}>{{ it.label | escape }} overview <span aria-hidden="true">&rarr;</span></a>
+{%- endif %}
+{%- for ch in it.children %}{% assign ml = ch.link %}
+<a{% include menu-link.html %}>{{ ch.label | escape }}</a>
+{%- endfor %}
+</div>
+</div>
+{%- else %}{% assign ml = it.link %}
+<a{% include menu-link.html %} style="color:#FFFFFF">{{ it.label | escape }}</a>
+{%- endif %}
+{%- endfor %}
 </nav>
 <div style="display:flex;align-items:center;gap:12px">
 <details class="menu">
 <summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <nav class="menupanel" aria-label="Menu">
-<a href="#about">I'm New</a>
-<a href="#pastors">About</a>
-<a href="#ministries">Ministries</a>
-<a href="#watch">Watch</a>
-<a href="#prayer">Prayer</a>
-<a href="#visit">Contact</a>
+{%- for it in site.data.menu.items %}
+{%- if it.children and it.children.size > 0 %}
+<details class="mgroup"><summary>{{ it.label | escape }}</summary>
+<div class="msub">
+{%- if it.link and it.link != "" %}{% assign ml = it.link %}
+<a{% include menu-link.html %}>{{ it.label | escape }} overview</a>
+{%- endif %}
+{%- for ch in it.children %}{% assign ml = ch.link %}
+<a{% include menu-link.html %}>{{ ch.label | escape }}</a>
+{%- endfor %}
+</div>
+</details>
+{%- else %}{% assign ml = it.link %}
+<a{% include menu-link.html %}>{{ it.label | escape }}</a>
+{%- endif %}
+{%- endfor %}
 <a href="#give">Give</a>
 </nav>
 </details>
@@ -132,6 +153,8 @@
 </section>
 {%- endif %}
 
+{%- assign xs_at = "top" -%}{%- include extra-sections.html -%}
+
 <!-- Watch -->
 <section id="watch" style="position:relative;overflow:hidden;background:#0A0E16;color:#FFFFFF">
 {%- if w.background and w.background != "" %}
@@ -154,6 +177,8 @@
 </div>
 </section>
 
+{%- assign xs_at = "after_watch" -%}{%- include extra-sections.html -%}
+
 <!-- Join us -->
 <section id="about" style="background:#FFFFFF">
 <div style="max-width:1280px;margin:0 auto;padding:88px 28px">
@@ -174,6 +199,8 @@
 </div>
 </div>
 </section>
+
+{%- assign xs_at = "after_schedule" -%}{%- include extra-sections.html -%}
 
 <!-- Ministries -->
 <section id="ministries" style="background:#F1F3F7">
@@ -237,6 +264,8 @@
 </div>
 </section>
 
+{%- assign xs_at = "after_ministries" -%}{%- include extra-sections.html -%}
+
 <!-- Prayer banner -->
 <section id="prayer" style="position:relative;overflow:hidden;background:#0A0E16;color:#FFFFFF;text-align:center">
 {%- if pr.background and pr.background != "" %}
@@ -253,6 +282,8 @@
 </div>
 </div>
 </section>
+
+{%- assign xs_at = "after_prayer" -%}{%- include extra-sections.html -%}
 
 <!-- Pastors -->
 <section id="pastors" style="background:#FFFFFF">
@@ -272,6 +303,8 @@
 </div>
 </section>
 
+{%- assign xs_at = "after_pastors" -%}{%- include extra-sections.html -%}
+
 <!-- Give -->
 <section id="give" style="background:#F2B632;color:#0A0E16">
 <div style="max-width:1280px;margin:0 auto;padding:48px 28px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
@@ -284,6 +317,8 @@
 {%- endif %}
 </div>
 </section>
+
+{%- assign xs_at = "after_give" -%}{%- include extra-sections.html -%}
 
 <!-- Visit -->
 <section id="visit" style="background:#FFFFFF">

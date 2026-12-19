@@ -35,6 +35,7 @@
  add(all('#give > div > *'),'',140);
  add(all('#vision > div > div > *'),'',90);
  add([one('#vision > div > img')],'rv-zoom',0);
+ all('.xsec .xwrap').forEach(function(w){add(Array.prototype.slice.call(w.children),'',90);});
  add([one('#visit img')],'rv-zoom',0);
  add(all('#visit > div > div > *'),'',90);
 
@@ -63,4 +64,14 @@
  var i=0;setInterval(function(){slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');},secs*1000);
 })();
 /* ---- Phone menu closes after a tap ---- */
-document.querySelectorAll('.menupanel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
+document.querySelectorAll('.menupanel a').forEach(function(a){a.addEventListener('click',function(){var m=a.closest('details.menu');if(m)m.open=false;});});
+/* ---- Dropdown menus: tap or click to open, click elsewhere or press Escape to close ---- */
+(function(){
+ var dds=Array.prototype.slice.call(document.querySelectorAll('.navlinks .dd'));
+ function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');var b=d.querySelector('.ddbtn');if(b)b.setAttribute('aria-expanded','false');}});}
+ dds.forEach(function(d){var b=d.querySelector('.ddbtn');if(!b)return;
+  b.addEventListener('click',function(e){e.stopPropagation();var open=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');});
+ });
+ document.addEventListener('click',function(e){if(!e.target.closest('.navlinks .dd'))closeAll();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();

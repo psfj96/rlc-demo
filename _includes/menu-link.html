@@ -1,0 +1,7 @@
+{%- comment -%} Writes the href (and new-tab setting) for a menu link stored in ml. {%- endcomment -%}
+{%- assign ml = ml | default: "#" | strip -%}
+{%- assign ml_first = ml | slice: 0 -%}
+{%- if ml_first == "/" %} href="{{ ml | relative_url }}"
+{%- elsif ml contains "://" %} href="{{ ml | escape }}"{% unless ml contains site.url %} target="_blank" rel="noopener"{% endunless %}
+{%- else %} href="{{ ml | escape }}"
+{%- endif %}

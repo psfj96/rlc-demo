@@ -1,0 +1,44 @@
+# Extra sections added in Pages CMS > Extra Sections.
+# These samples are switched off. Turn on "Show on website" to see one.
+items:
+  - type: quote
+    kind: Scripture or quote
+    show: false
+    position: top
+    background: dark
+    quote: Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.
+    reference: Matthew 28:19 (KJV)
+  - type: video
+    kind: YouTube video
+    show: false
+    position: after_watch
+    background: tint
+    eyebrow: Latest Message
+    heading: Watch Sunday's Sermon
+    text: ""
+    youtube_url: ""
+  - type: text_photo
+    kind: Text + photo
+    show: false
+    position: after_pastors
+    background: tint
+    eyebrow: Our History
+    heading: Formerly Community Gospel Church
+    text: "[A FEW SENTENCES ABOUT RADIANT LIFE'S HISTORY]"
+    image: /images/church-sign.webp
+    image_alt: The Radiant Life Church sign on Birchwood Road
+    photo_side: left
+    focus: center 50%
+    button_label: Read Our History
+    button_link: https://www.radiantlifenj.com/history.html
+  - type: banner
+    kind: Banner with button
+    show: false
+    position: after_prayer
+    background: gold
+    eyebrow: ""
+    heading: Take Radiant Life With You
+    text: Sermons, events and more in the Radiant Life phone app.
+    image: ""
+    button_label: Download the App
+    button_link: https://www.radiantlifenj.com/download-the-phone-app.html

@@ -15,6 +15,18 @@ A proof-of-concept website for Radiant Life Church, hosted free on GitHub Pages 
 
 Every save is kept in the repository's history, so any change can be undone.
 
+## Adding a new section
+
+1. In Pages CMS, open **Extra Sections** and tap **Add**.
+2. Pick a style: **Text + photo**, **Cards row**, **YouTube video**, **Banner with button**, **Photo gallery** or **Scripture or quote**.
+3. Fill it in, choose **Where it goes** and a **Background color**, and tap **Save**.
+
+Turn off **Show on website** to hide a section without deleting it. Sections in the same spot appear in the order they're listed, so drag them to reorder. A few sample sections are already there, switched off, so you can see how each style works.
+
+## Changing the top menu
+
+Open **Top Menu** in Pages CMS. Each item has a label and a link. Add **Dropdown links** to an item to turn it into a dropdown. For now the menu points to the current radiantlifenj.com (Weebly) pages, which open in a new tab. As pages move to this site, change their links to a page here (for example `/prayer-wall/`).
+
 ## How it's built
 
 | Path | What it is |
@@ -22,6 +34,8 @@ Every save is kept in the repository's history, so any change can be undone.
 | `_data/*.yml` | The words, links and photo choices. Pages CMS edits these. |
 | `images/` | Photos. Uploads from Pages CMS land here. |
 | `index.html` | The homepage template. It reads from `_data/`. |
+| `_includes/extra-sections.html` | Draws the Extra Sections (`_data/sections.yml`). |
+| `_data/menu.yml` | The top menu and its dropdowns. |
 | `prayer-wall/index.html` | The prayer wall demo page (preview mode: posts are saved only on each visitor's device). |
 | `assets/site.css`, `assets/site.js` | Styles, animations and the slideshow. |
 | `.pages.yml` | Tells Pages CMS which forms to show. |
