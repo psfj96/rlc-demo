@@ -1,9 +1,9 @@
 banner:
-  show: true
+  show: false
   text: Tester 1
 heading: Happening at Radiant Life
 items:
-  - show: true
+  - show: false
     title: testser
     when: tewat
     details: tester
