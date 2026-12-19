@@ -1,0 +1,54 @@
+---
+test_sections:
+- type: banner
+  kind: Banner with button
+  show: true
+  position: test
+  background: gold
+  eyebrow: ''
+  heading: Take Radiant Life With You
+  text: Sermons, events and more in the Radiant Life phone app.
+  image: ''
+  button_label: Download the App
+  button_link: https://www.radiantlifenj.com/download-the-phone-app.html
+- type: cards
+  kind: Cards row
+  show: true
+  position: test
+  background: white
+  eyebrow: Coming Up
+  heading: Upcoming Events
+  text: ''
+  cards:
+  - title: Family Night
+    label: Wednesdays · 7 PM
+    text: Worship, a message and children’s church.
+    image: /images/family-night-flyer.webp
+    image_alt: Family Night flyer
+    link: ''
+  - title: Kingdom Cafe
+    label: Sundays after service
+    text: Coffee, pastries and friends.
+    image: /images/kingdom-cafe.webp
+    image_alt: Kingdom Cafe sign
+    link: ''
+  - title: Life Groups
+    label: Throughout the week
+    text: Grow together in a small group.
+    image: /images/life-groups.webp
+    image_alt: A small group
+    link: ''
+- type: quote
+  kind: Scripture or quote
+  show: true
+  position: test
+  background: dark
+  quote: Go ye therefore, and teach all nations, baptizing them in the name of the
+    Father, and of the Son, and of the Holy Ghost.
+  reference: Matthew 28:19 (KJV)
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}"></head><body style="margin:0"><div style="font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-size:18px;line-height:1.6">
+{%- assign xs_items = page.test_sections -%}{%- assign xs_at = "test" -%}{%- include extra-sections.html -%}
+</div></body></html>
